@@ -8,10 +8,15 @@ In this lesson you will experiment with the difference between the _head node_ a
 - **[Show Me the Cluster!](#show-me-the-cluster)**
 - **[See Running Jobs](#see-running-jobs)**
 
-## Connect to the cluster
-In order to use this tutorial, you will need access to the Exacloud cluster. This access consists of a username and password. If you do not already have these, please have your supervisor contact ACC ([acc@ohsu.edu](mailto:acc@ohsu.edu)).
+## Computing cluster
+If you are are not familiar with how computer clusters work, you can read more [here]().
 
-Also, in order to connect to the cluster you need a terminal program. If you are on a Macintosh computer, you can run the builtin program "Terminal" or the superior free replacement "Iterm2." If you are using a computer running Windows, install [MobaXTerm](http://mobaxterm.mobatek.net/download-home-edition.html). 
+## Connect to the cluster
+In order to use this tutorial, you will need access to a computer cluster using the Slurm job management system. This access consists of a username and password. You will need to obtain these from the cluster administrator.
+
+Also, in order to connect to the cluster you need a terminal program. If you are on a Linux computer you most likely already know how to access the command terminal. If you are on a Macintosh computer, you can run the builtin program "Terminal" or the superior free replacement "Iterm2." If you are using a computer running Windows, install [MobaXTerm](http://mobaxterm.mobatek.net/download-home-edition.html). 
+
+For this tutorial, we will assume your cluster has a head node called `clusterhead1`, and nodes named `clusternode-#-#`.
 
 In the terminal type:
 
