@@ -25,7 +25,7 @@ First we will run the script _hello.sh_ on the head node by launching directly a
 
 **_hello.sh_**
 ```
-balter@exahead1:~/slurm_tutorial$ cat hello.sh
+balter@clusthead1:~/slurm_tutorial$ cat hello.sh
 #!/bin/bash
 
 echo "Hello from $(hostname)"
@@ -40,8 +40,8 @@ echo "SLURM_ARRAY_JOB_ID: " $SLURM_ARRAY_JOB_ID
 Now run the script on the head node
 
 ```
-balter@exahead1:~/slurm_tutorial$ ./hello.sh
-Hello from exahead1
+balter@clusthead1:~/slurm_tutorial$ ./hello.sh
+Hello from clusthead1
 It is currently Thu Jun  1 21:37:54 PDT 2017
 
 SLURM_JOB_NAME:
@@ -55,8 +55,8 @@ Because we did not run this script through the scheduler, the SLURM* variables a
 Now run it using srun.
 
 ```
-balter@exahead1:~/slurm_tutorial$ srun hello.sh
-Hello from exanode-3-56.local
+balter@clusthead1:~/slurm_tutorial$ srun hello.sh
+Hello from clustnode-3-56.local
 It is currently Thu Jun  1 22:15:22 PDT 2017
 
 SLURM_JOB_NAME: hello.sh
@@ -72,7 +72,7 @@ Often we call programs with additional arguments or options. In this case, you c
 
 **_hello_to.sh_**
 ```
-balter@exahead1:~/slurm_tutorial$ cat hello_to.sh
+balter@clusthead1:~/slurm_tutorial$ cat hello_to.sh
 #!/bin/bash
 
 # Things you type after the name of the program are arguments
@@ -97,8 +97,8 @@ echo "SLURM_ARRAY_JOB_ID: " $SLURM_ARRAY_JOB_ID
 This time, submit the job to SLURM using the `srun` command. You can supply the command line arguments after the script name just as you did before.
 
 ```
-balter@exahead1:~/slurm_tutorial$ srun hello_to.sh tracy jordan
-Hello to tracy jordan from exanode-3-56.local
+balter@clusthead1:~/slurm_tutorial$ srun hello_to.sh tracy jordan
+Hello to tracy jordan from clustnode-3-56.local
 It is currently Thu Jun  1 22:21:21 PDT 2017
 
 SLURM_JOB_NAME: hello_to.sh
@@ -113,7 +113,7 @@ So far we have run jobs that completed almost instantaneously. Some jobs may tak
 
 **_sleepytime.sh_**
 ```
-balter@exahead1:~/slurm_tutorial$ cat sleepytime.sh
+balter@clusthead1:~/slurm_tutorial$ cat sleepytime.sh
 #!/bin/bash
 # file name: sleepytime.sh
 
@@ -134,7 +134,7 @@ echo "I'm awake now!"
 First, run the script on the head node to sleep for 5 seconds.
 
 ```
-balter@exahead1:~/slurm_tutorial$ ./sleepytime.sh 5
+balter@clusthead1:~/slurm_tutorial$ ./sleepytime.sh 5
 sleeping for 5 seconds
 I'm awake now!
 ```
@@ -142,7 +142,7 @@ I'm awake now!
 Now let's start it with `srun`, but for 30 seconds. 
 
 ```
-balter@exahead1:~/slurm_tutorial$ srun sleepytime.sh 30
+balter@clusthead1:~/slurm_tutorial$ srun sleepytime.sh 30
 sleeping for 30 seconds
 ```
 
@@ -156,7 +156,7 @@ This is a sample submission script that is contained in the tutorial directory.
 
 **_sleepytime.sub_**
 ``` 
-balter@exahead1:~/slurm_tutorial$ cat sleepytime.sub
+balter@clusthead1:~/slurm_tutorial$ cat sleepytime.sub
 #!/bin/sh
 
 ### --------  SLURM  ----------- ###
@@ -193,15 +193,15 @@ Things to notice:
 You can launch this batch job on the cluster using SLURM's `sbatch` command. 
 
 ```
-balter@exahead1:~/slurm_tutorial$ sbatch sleepytime.sub
+balter@clusthead1:~/slurm_tutorial$ sbatch sleepytime.sub
 Submitted batch job 2179
-balter@exahead1:~/slurm_tutorial$
+balter@clusthead1:~/slurm_tutorial$
 ```
 
 SLURM submitted my job and told me that the job id is 2179. However, it returned me back to my command line _immediately_. After 10 seconds or so, we can look in our directory (sorting by time in reverse order) to see the log files.
 
 ```
-balter@exahead1:~/slurm_tutorial$ ls -ltr
+balter@clusthead1:~/slurm_tutorial$ ls -ltr
 ...
 ...
 -rw-rw-r--. 1 balter HPCUsers     0 Jun  2 00:46 sleep_2179.err
@@ -211,8 +211,8 @@ balter@exahead1:~/slurm_tutorial$ ls -ltr
 Two output files were created with the format we specified. Here is what they look like:
 
 ```
-balter@exahead1:~/slurm_tutorial$ cat sleep_2179.err
-balter@exahead1:~/slurm_tutorial$ cat sleep_2179.out
+balter@clusthead1:~/slurm_tutorial$ cat sleep_2179.err
+balter@clusthead1:~/slurm_tutorial$ cat sleep_2179.out
 job name: sleepytime
 SLURM_JOBID:  2179
 SLURM_ARRAY_TASK_ID:
@@ -232,7 +232,7 @@ Now our output files look like:
 
 **_listing_**
 ```
-balter@exahead1:~/slurm_tutorial$ ls -ltr
+balter@clusthead1:~/slurm_tutorial$ ls -ltr
 ...
 ...
 -rwxr-xr-x. 1 balter HPCUsers   362 Jun  2 00:49 sleepytime.sh
@@ -242,7 +242,7 @@ balter@exahead1:~/slurm_tutorial$ ls -ltr
 
 **_output log file_**
 ```
-balter@exahead1:~/slurm_tutorial$ cat sleep_2180.out
+balter@clusthead1:~/slurm_tutorial$ cat sleep_2180.out
 job name: sleepytime
 SLURM_JOBID:  2180
 SLURM_ARRAY_TASK_ID:
@@ -253,7 +253,7 @@ I'm awake now!
 
 **_error log file_**
 ```
-balter@exahead1:~/slurm_tutorial$ cat sleep_2180.err
+balter@clusthead1:~/slurm_tutorial$ cat sleep_2180.err
 ./sleepytime.sh: line 15: this_is_not_a_command: command not found
 ```
 
@@ -265,8 +265,8 @@ Submitting a job to run while you have a cup of coffee or go home and sleep is o
 The simplest way to start an interactive job is to use `srun`. In this case, the jobs you run with `srun` is actually just your choice of interactive shell. For example
 
 ```
-balter@exahead1:~/slurm_tutorial$ srun --pty bash
-balter@exanode-3-56:~/slurm_tutorial$
+balter@clusthead1:~/slurm_tutorial$ srun --pty bash
+balter@clustnode-3-56:~/slurm_tutorial$
 ```
 
 In this case, SLURM dropped me into an interactive shell on node 3-56. The `--pty` option is necessary so that SLURM actually gives you a terminal, as opposed to just running bash. If you leave off `--pty`, the command `bash` will be submitted to the cluster and run there, but you will have no way to access it :-/
@@ -276,7 +276,7 @@ To leave the interactive session and drop back to the shell where you launched i
 You don't have to launch yourself in to a bash shell. You can just as easily launch right into Python, R, Ruby or any other shell you want. Just remember to use `--pty`.
 
 ```
-balter@exahead1:~/slurm_tutorial$ srun --pty python
+balter@clusthead1:~/slurm_tutorial$ srun --pty python
 Python 3.6.1 |Continuum Analytics, Inc.| (default, May 11 2017, 13:09:58)
 [GCC 4.4.7 20120313 (Red Hat 4.4.7-1)] on linux
 Type "help", "copyright", "credits" or "license" for more information.

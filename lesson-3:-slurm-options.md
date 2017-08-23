@@ -99,12 +99,12 @@ In [Lesson 1](/lesson-1:-getting-to-know-the-cluster) you saw how the output of 
 The quickest way to get a list of the environment variables is to run:
 
 ```
-balter@exahead1:~/slurm_tutorial$ srun env | grep SLURM
+balter@clusthead1:~/slurm_tutorial$ srun env | grep SLURM
 SLURM_PRIO_PROCESS=0
 SLURM_UMASK=0002
 SLURM_CLUSTER_NAME=exacloud-c7
 SLURM_SUBMIT_DIR=/home/users/balter/slurm_tutorial
-SLURM_SUBMIT_HOST=exahead1
+SLURM_SUBMIT_HOST=clusthead1
 SLURM_JOB_NAME=env
 SLURM_JOB_CPUS_PER_NODE=1
 SLURM_NTASKS=1
@@ -116,20 +116,20 @@ SLURM_STEP_ID=0
 SLURM_STEPID=0
 SLURM_NNODES=1
 SLURM_JOB_NUM_NODES=1
-SLURM_NODELIST=exanode-4-44
+SLURM_NODELIST=clustnode-4-44
 SLURM_JOB_PARTITION=exacloud
 SLURM_TASKS_PER_NODE=1
 SLURM_SRUN_COMM_PORT=44477
 SLURM_JOB_ACCOUNT=exacloud
 SLURM_JOB_QOS=normal
-SLURM_STEP_NODELIST=exanode-4-44
-SLURM_JOB_NODELIST=exanode-4-44
+SLURM_STEP_NODELIST=clustnode-4-44
+SLURM_JOB_NODELIST=clustnode-4-44
 SLURM_STEP_NUM_NODES=1
 SLURM_STEP_NUM_TASKS=1
 SLURM_STEP_TASKS_PER_NODE=1
 SLURM_STEP_LAUNCHER_PORT=44477
 SLURM_SRUN_COMM_HOST=172.20.12.33
-SLURM_TOPOLOGY_ADDR=exanode-4-44
+SLURM_TOPOLOGY_ADDR=clustnode-4-44
 SLURM_TOPOLOGY_ADDR_PATTERN=node
 SLURM_CPUS_ON_NODE=1
 SLURM_TASK_PID=103600
@@ -142,7 +142,7 @@ SLURM_CHECKPOINT_IMAGE_DIR=/var/slurm/checkpoint
 SLURM_JOB_UID=4296
 SLURM_JOB_USER=balter
 SLURM_JOB_GID=3010
-SLURMD_NODENAME=exanode-4-44
+SLURMD_NODENAME=clustnode-4-44
 ```
 
 ## Commonly Used Environment Variables
